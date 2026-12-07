@@ -1,80 +1,115 @@
-# Targeted LC–MS Metabolomics Pipeline
+# Targeted metabolomics of THz-exposed corneal fibroblasts
 
-This repository contains an R program for analysing measurements of small molecules called metabolites. Metabolites are substances produced or used by cells, such as amino acids, sugars, and products of energy metabolism. Their measured amounts provide a snapshot of how cells respond to different experimental conditions.
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.exer.2026.111343-156d72)](https://doi.org/10.1016/j.exer.2026.111343)
+[![Checks](https://github.com/AppolinariaProkopovich/targeted-metabolomics-pipeline/actions/workflows/checks.yml/badge.svg)](https://github.com/AppolinariaProkopovich/targeted-metabolomics-pipeline/actions/workflows/checks.yml)
+[![R](https://img.shields.io/badge/R-%E2%89%A54.3-276dc3)](https://www.r-project.org/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-64748b)](LICENSE)
 
-The measurements come from targeted liquid chromatography–tandem mass spectrometry (LC–MS/MS). In simple terms, the instrument separates a sample into its chemical components and records a signal for each metabolite of interest. A larger signal usually indicates a larger amount of that metabolite, although the raw signal must be cleaned and normalised before biological groups can be compared.
+**Analysis code and published supplementary data for:**
 
-## What the code does
+> Butikova, E. A., Surovtseva, M. A., Sotnikova, M. A., **Prokopovich, A. K.**, et al.<br>
+> **Biological effects of terahertz irradiation on human corneal stromal fibroblasts.**<br>
+> *Experimental Eye Research*, **275**, 111343.<br>
+> [doi:10.1016/j.exer.2026.111343](https://doi.org/10.1016/j.exer.2026.111343)
+>
+> Published online **4 December 2026**; assigned to the **February 2027** issue.
 
-The pipeline turns a table of raw instrument signals into quality-control plots, statistical comparisons, and summary figures. It performs the following steps:
+This repository contains the targeted LC–MS/MS analysis for the study: instrument-drift correction, quality filtering, multivariate analysis, differential abundance, and the sample-inclusion and filtering sensitivity analyses added during revision. Maintained by [Appolinaria Prokopovich](https://orcid.org/0009-0003-3262-4192), a co-author of the article.
 
-1. **Loads the measurements.** Rows represent metabolites and columns represent sample injections.
-2. **Combines technical replicates.** When the same biological sample was measured more than once, the signals are averaged so that it contributes only once to the analysis.
-3. **Checks the unprocessed data.** PCA plots give an overview of which samples look similar and help reveal unusual samples or technical patterns.
-4. **Corrects instrument drift.** Repeated quality-control (QC) samples show how instrument response changed during the measurement sequence. A smooth LOESS curve is fitted to this change and used to correct the other samples.
-5. **Removes unreliable metabolites.** Signals that are not clearly above the blank background or that vary too much among QC samples are excluded.
-6. **Compares the experimental groups.** PCA visualises the overall patterns, PERMANOVA tests whether the complete metabolic profiles differ between groups, and `limma` tests each metabolite separately.
-7. **Produces results.** The program writes PDF figures and CSV tables, including PCA plots, drift diagnostics, pairwise statistical comparisons, a heatmap, and summary plots of changed metabolites.
+The experiment compares **control, terahertz (THz), and infrared (IR)** exposure, with **10- and 45-minute protocols**. Metabolomics was measured **72 hours after irradiation**. The two exposure durations are not post-irradiation sampling times.
 
-The current sample-name rules compare control, THz-treated, and IR-treated samples measured after 10 or 45 minutes. These rules describe this particular experimental design and must be changed before applying the code to a differently named dataset.
+## Published data, ready to explore
 
-## Key terms
+The repository includes **real measurements and results downloaded from the article's supplementary files**. Their original bytes, source URLs and SHA-256 checksums are recorded in [the data manifest](data/published/manifest.json).
 
-- **Biological sample:** material from one experimental unit whose metabolic profile is being studied.
-- **Technical replicate:** a repeated instrument measurement of the same biological sample.
-- **QC sample:** a common reference sample measured repeatedly to monitor instrument stability.
-- **Blank:** a sample without biological material, used to estimate background signal.
-- **PCA:** a visual summary that places samples with similar overall metabolite patterns close together.
-- **FDR:** a multiple-testing correction used to limit false positive findings when many metabolites are tested.
+![Individual metabolite abundances from published Table S7, with previously excluded samples marked by open diamonds](docs/assets/published_results.png)
 
-## Data availability
+*Selected metabolites from published Table S7. Each point is one biological sample; open diamonds mark the two samples excluded from the original analysis. Horizontal bars show means of all five samples per group. Values are log2 abundance relative to the Control 10-minute mean. Regenerate with [this script](scripts/plot_published_results.R).*
 
-**No study data or data-derived results are included or shared.** The underlying data are not owned solely by the repository author and are therefore not authorised for public redistribution. The code documents the analysis workflow, but running or reproducing the study-specific analysis requires separately authorised access to the inputs and private configuration. See [DATA_POLICY.md](DATA_POLICY.md).
+| File | Contents |
+| --- | --- |
+| [Measurement workbook](data/published/metabolomics_measurements.xlsx) | 367 analytical features × 79 injections; 28,993 published measurements in long format |
+| [Table S3](data/published/Table_S3_excluded_samples.csv) | Two samples excluded from the original analysis |
+| [Table S4](data/published/Table_S4_blank_exceptions.csv) | Eleven exceptions to the blank threshold and their QC statistics |
+| [Table S5](data/published/Table_S5_sensitivity_counts.csv) | Eight contrasts across four sample/filter scenarios |
+| [Table S6](data/published/Table_S6_direct_THz45_vs_THz10.csv) | Full THz duration comparison: effect sizes, 95% CIs and adjusted p-values |
+| [Table S7](data/published/Table_S7_individual_abundances.csv) | Twelve metabolites in all 30 biological samples |
+| [Table S8](data/published/Table_S8_pairwise_PERMANOVA.csv) | Exact pairwise PERMANOVA with correction across nine comparisons |
 
-## Repository structure
+The workbook uses simplified injection labels and rounded values. The acquisition-order file and the original full-precision input are not included among these published files. The workbook alone therefore does not reproduce the original QC-LOESS analysis. See [data provenance and formats](data/published/README.md).
 
-```text
-R/metabolomics_analysis.R       main analysis pipeline
-config/config.example.R         public configuration template
-data/README.md                   expected local input structure
-results/README.md                generated-output policy
-scripts/install_dependencies.R  package installation helper
-```
+## What the sensitivity analysis shows
 
-## Requirements
+Numbers below are features with **BH-adjusted p < 0.05**, adjusted within each contrast and scenario (Table S5).
 
-- R 4.3 or later
-- CRAN: `tidyverse`, `vegan`, `pheatmap`, `RColorBrewer`, `ggrepel`
-- Bioconductor: `limma`
+| Analysis | Samples | Features | THz 45 vs Control 45 | THz 45 vs THz 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Original sample set, retained blank exceptions | 28 | 235 | 7 | 39 |
+| All samples, retained blank exceptions | 30 | 235 | 1 | 9 |
+| Original sample set, strict blank filtering | 28 | 225 | 7 | 41 |
+| All samples, strict blank filtering | 30 | 225 | 1 | 9 |
 
-Install dependencies:
+Statistical support depends on sample inclusion. Returning the two excluded samples changes residual-variance estimates in the shared six-group limma model, including for contrasts between other groups. The strict blank filter alone preserves the seven original THz45–Control45 findings. These results are presented together so the original findings can be assessed alongside their sensitivity checks.
+
+## Run
+
+Requires **R ≥ 4.3**, Bash, and Python ≥ 3.9 for data verification. Install R dependencies once:
 
 ```bash
 Rscript scripts/install_dependencies.R
 ```
 
-## Local setup
+**Explore and verify the published results** — no private inputs or network access required:
 
-1. Copy the public configuration template:
+```bash
+python3 scripts/verify_published_data.py
+Rscript tests/check_analysis.R
+Rscript scripts/plot_published_results.R
+```
 
-   ```bash
-   cp config/config.example.R config/config.R
-   ```
+**Run the complete analysis** with authorised original peak-area and injection-order files:
 
-2. Edit `config/config.R` with local file paths, excluded QC samples, excluded biological samples, optional metabolite rescue list, and sample-name replacements.
-3. Put authorised input files under `data/` or reference them by an external local path.
-4. Run:
+```bash
+cp config/study.R config/config.R
+# Add data_file and batch_file paths to config/config.R.
+./run.sh
+```
 
-   ```bash
-   Rscript R/metabolomics_analysis.R
-   ```
+Alternatively, pass a configuration explicitly: `./run.sh /path/to/config.R`. Relative input/output paths resolve from the repository root. See [input formats](docs/INPUTS.md) and [methods and outputs](docs/METHODS.md).
 
-The pipeline writes figures and tables under `results/`. Both local data and generated outputs are ignored by git.
+```mermaid
+flowchart LR
+    A[Peak areas + injection order] --> B[QC-based LOESS]
+    B --> C[Average technical injections]
+    C --> D[Blank and QC CV filters]
+    D --> E[Log2 transformation]
+    E --> F[PCA and PERMANOVA]
+    E --> G[Six-group limma model]
+    G --> H[Original contrasts + THz duration contrast]
+    H --> I[Four sample/filter scenarios]
+```
 
-## Expected inputs
+## Reproducibility
 
-The peak-area table is expected to contain a metabolite identifier column (default: `Molecule`) and one column per injection/sample. The injection-order file is used to map sample names to acquisition order for QC-based LOESS correction. Naming rules for Control, THz, IR, 10-minute, 45-minute, QC, and blank samples are currently encoded in the main script and should be adapted for other experimental designs.
+The updated pipeline was run on the original local inputs and compared against the publisher's CSVs. All **32 Table S5 counts** matched, the **920 Table S6 rows** agreed to floating-point precision, and all **36 Table S8 exact p-values and BH corrections** matched. Details and software versions are in [VALIDATION.md](VALIDATION.md).
 
-## Reproducibility note
+GitHub Actions verifies published files and numerical consistency. Full raw-data reproduction requires the original acquisition metadata. Input validation, QC correction reports, feature-filtering reports, analysis settings and `sessionInfo()` are saved for each complete run.
 
-Study-specific manual decisions are intentionally kept outside version control in `config/config.R`. This protects restricted metadata, but means an authorised user must supply the corresponding local configuration to reproduce the exact original analysis.
+## Repository map
+
+```text
+R/                         processing, validation and revision analyses
+config/                    general defaults and published-study settings
+data/published/            publisher-distributed measurements and Tables S3–S8
+docs/                      methods, formats and figure assets
+scripts/                   installation, data verification and figure generation
+tests/                     statistical and input-validation checks
+results/                   local generated outputs (not versioned)
+CITATION.cff               article citation and software attribution
+```
+
+## Citation and licence
+
+Use the article DOI above or GitHub's **Cite this repository** button. Full author metadata are in [CITATION.cff](CITATION.cff).
+
+Analysis code is available under the [MIT licence](LICENSE). Published supplementary files retain their original attribution and source terms; the software licence does not relicense those files. See [DATA_POLICY.md](DATA_POLICY.md).

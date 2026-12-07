@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "Please cite the associated article when using this analysis or its published data."
+type: software
+title: "Targeted metabolomics of THz-exposed human corneal stromal fibroblasts"
+authors:
+  - family-names: Prokopovich
+    given-names: Appolinaria K.
+    orcid: "https://orcid.org/0009-0003-3262-4192"
+repository-code: "https://github.com/AppolinariaProkopovich/targeted-metabolomics-pipeline"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Butikova
+      given-names: Ekaterina A.
+    - family-names: Surovtseva
+      given-names: Maria A.
+    - family-names: Sotnikova
+      given-names: Maria A.
+    - family-names: Prokopovich
+      given-names: Appolinaria K.
+    - family-names: Rogachev
+      given-names: Artem D.
+    - family-names: Kim
+      given-names: Irina I.
+    - family-names: Bondarenko
+      given-names: Natalya A.
+    - family-names: Shelestov
+      given-names: Fedor N.
+    - family-names: Popik
+      given-names: Vasiliy M.
+    - family-names: Trunov
+      given-names: Alexander N.
+    - family-names: Chernykh
+      given-names: Valery V.
+    - family-names: Pokrovsky
+      given-names: Andrey G.
+    - family-names: Shcherbakov
+      given-names: Dmitry N.
+    - family-names: Basov
+      given-names: Nikita V.
+    - family-names: Poveshchenko
+      given-names: Olga V.
+  title: "Biological effects of terahertz irradiation on human corneal stromal fibroblasts"
+  journal: "Experimental Eye Research"
+  year: 2027
+  volume: "275"
+  start: "111343"
+  doi: "10.1016/j.exer.2026.111343"

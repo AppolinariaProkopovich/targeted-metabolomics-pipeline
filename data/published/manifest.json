@@ -1,0 +1,56 @@
+{
+  "article_doi": "10.1016/j.exer.2026.111343",
+  "retrieved": "2026-12-07",
+  "source": "Elsevier published supplementary files; bytes preserved without modification",
+  "files": [
+    {
+      "file": "metabolomics_measurements.xlsx",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc4.xlsx",
+      "sha256": "ce40f5c9e45e9d6b03dde63dc1629a02df807e6c82e26fba4e4e9758ff9164a2",
+      "bytes": 743784,
+      "rows": 28993
+    },
+    {
+      "file": "Table_S3_excluded_samples.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc5.csv",
+      "sha256": "70008a45a5e5d02a8d00c5f8bccb27eb61b7625458f178b823b2b0eba04f2176",
+      "bytes": 134,
+      "rows": 2
+    },
+    {
+      "file": "Table_S4_blank_exceptions.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc6.csv",
+      "sha256": "184f0f10b3931f27f1eacac914a5c5528272c6dae8ab3f0f30c64da89f53bc6f",
+      "bytes": 1046,
+      "rows": 11
+    },
+    {
+      "file": "Table_S5_sensitivity_counts.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc7.csv",
+      "sha256": "72a6be168ed22531a0d6b3b87276277519ca7e3af440fd22bbe69dc5d30a69b1",
+      "bytes": 1540,
+      "rows": 32
+    },
+    {
+      "file": "Table_S6_direct_THz45_vs_THz10.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc8.csv",
+      "sha256": "e39469e995cf25626303e97af7e1d2a2575575944b620d839793f86c4b46c496",
+      "bytes": 180284,
+      "rows": 920
+    },
+    {
+      "file": "Table_S7_individual_abundances.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc9.csv",
+      "sha256": "0d99663c793e5d41d5899f83e1e16e97e818791302fe9e3fd18bf90d98f7c47d",
+      "bytes": 30211,
+      "rows": 360
+    },
+    {
+      "file": "Table_S8_pairwise_PERMANOVA.csv",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0014483526004999-mmc10.csv",
+      "sha256": "6a071d80819550638e1c9eab0a8a65d9cb84e081928caa263c4790edd1e50b83",
+      "bytes": 4420,
+      "rows": 36
+    }
+  ]
+}

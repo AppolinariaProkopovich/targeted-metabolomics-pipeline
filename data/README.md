@@ -1,10 +1,5 @@
-# Local data directory
+# Analysis inputs
 
-The analysis data are **not distributed with this repository**. They are excluded because the repository author does not solely own the underlying study data.
+[`published/`](published/README.md) contains original supplementary files downloaded from the article's publisher, with checksums and source URLs.
 
-Place the following files here only on your local machine:
-
-- `raw_peak_areas.csv` — targeted peak-area matrix. The first metadata row is skipped by default; the metabolite identifier column is expected to be named `Molecule`; remaining columns are samples.
-- `injection_order.csv` — injection sequence used for QC-based drift correction.
-
-Adapt paths and study-specific settings in `config/config.R`. Do not commit that file or any data-derived tables.
+For a complete raw-data run, place authorised files at `raw_peak_areas.csv` and `injection_order.csv`, or set external paths in `config/config.R`. These local inputs are ignored by git. See [the format specification](../docs/INPUTS.md).

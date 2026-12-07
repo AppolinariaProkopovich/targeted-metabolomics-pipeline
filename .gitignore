@@ -8,6 +8,17 @@
 # Local study configuration
 config/config.R
 .env
+config/*.local.R
+
+# Private manuscripts, correspondence and credentials
+*.doc
+*.docx
+*.odt
+*.eml
+*.pem
+*.key
+/local/
+/demo/
 
 # Raw, processed, and exported data
 /data/*
@@ -40,3 +51,18 @@ tables/
 Thumbs.db
 .vscode/
 .idea/
+
+# Only verified, publicly distributed supplementary tables and repository artwork
+# are versioned. Other local inputs and generated outputs remain ignored.
+!/data/published/
+!/data/published/README.md
+!/data/published/manifest.json
+!/data/published/metabolomics_measurements.xlsx
+!/data/published/Table_S3_excluded_samples.csv
+!/data/published/Table_S4_blank_exceptions.csv
+!/data/published/Table_S5_sensitivity_counts.csv
+!/data/published/Table_S6_direct_THz45_vs_THz10.csv
+!/data/published/Table_S7_individual_abundances.csv
+!/data/published/Table_S8_pairwise_PERMANOVA.csv
+!/docs/assets/
+!/docs/assets/published_results.png

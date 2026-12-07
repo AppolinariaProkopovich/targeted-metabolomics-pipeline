@@ -1,0 +1,3 @@
+Sample,Group,Treatment,Duration,Previously_excluded
+10-min-THz-1,THz_10min,THz,10,True
+10-min-control-2,Control_10min,Control,10,True

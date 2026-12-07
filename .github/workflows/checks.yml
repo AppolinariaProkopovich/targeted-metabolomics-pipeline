@@ -1,0 +1,32 @@
+name: Published data and analysis checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5'
+          use-public-rspm: true
+      - name: Install check and figure dependencies
+        run: Rscript -e 'install.packages(c("vegan", "ggplot2"), repos = "https://cloud.r-project.org")'
+      - name: Verify publisher files
+        run: python3 scripts/verify_published_data.py
+      - name: Check R syntax and numerical consistency
+        run: |
+          Rscript -e 'for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) invisible(parse(f))'
+          Rscript tests/check_analysis.R
+      - name: Render published-data figure
+        run: Rscript scripts/plot_published_results.R /tmp/published_results.png
+      - name: Check shell syntax and whitespace
+        run: |
+          bash -n run.sh
+          git diff --check
